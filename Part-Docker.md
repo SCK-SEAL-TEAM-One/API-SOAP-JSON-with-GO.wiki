@@ -1,3 +1,4 @@
+# คำสั่งการกำหนด Docker File
 ### การสร้าง Base Image Docker file
 `FROM <image>:<tag>`
 
@@ -50,7 +51,7 @@
 ตัวอย่าง
 `CMD ./bin/holiday`
 
-# คำสั่ง docker
+# คำสั่งการใช้ Docker
 docker build -t holiday:1.0.0 .
 
 docker images
