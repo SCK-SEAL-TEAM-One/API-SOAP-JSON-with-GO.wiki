@@ -25,12 +25,21 @@ CMD ./bin/holiday
 
 # คำสั่ง docker
 docker build -t holiday:1.0.0 .
+
 docker images
+
 docker run -d --name holiday -p 3000:3000 holiday-app
+
 docker run -d -p 3000:3000 --link pedantic_spence:mongo -e MONGO_URL="mongodb://mongo:27017"  holiday-app
+
 docker ps
+
 docker ps -a
+
 docker logs -f holiday-app
+
 docker exec -it holiday-app bash
+
 docker stop holiday-app
+
 docker rm holiday-app
