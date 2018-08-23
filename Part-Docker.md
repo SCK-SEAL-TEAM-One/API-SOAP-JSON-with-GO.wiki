@@ -52,25 +52,37 @@
 `CMD ./bin/holiday`
 
 # คำสั่งการใช้ Docker
-### 
+### คำสั่งการสร้าง Docker image 
+
 `docker build -t holiday:1.0.0 .`
 
-### 2
+### คำสั่งการดู Docker Image ทั้งหมด
+
 `docker images`
 
 ### คำสั่งการสร้าง Containner
-โดยมีการตั้งชื่อ Containner ว่า `--name holiday` 
 
-`-p` เป็นการ map port ระหว่างเครื่องของเราและ Container
+`docker run [option] [ชื่อ image] [command]`
 
-`holiday-app` เป็นชื่อ Image ที่เราเรียกใช้
-`--link` เป็นการเชื่อม Containner ระหว่างกัน ในที่นี้เราต้องการให้รู้จัก Containner ของ Mongo ด้วย
+* [option] คือ option ต่างๆ เช่น -p คือ map port ฯลฯ
+* [ชื่อ image] คือ ชื่อของ image ที่เราจะ run
+* [command] คือ command ที่ต้องการทํา เมื่อ container start แล้ว
 
 ตัวอย่าง
 
 * `docker run -d --name holiday -p 3000:3000 holiday-app`
 
 * `docker run -d -p 3000:3000 --link pedantic_spence:mongo -e MONGO_URL="mongodb://mongo:27017"  holiday-app`
+
+โดย
+
+* `--name holiday` เป็นการตั้งชื่อ Containner ว่า holiday
+
+* `-p` เป็นการ map port ระหว่างเครื่องของเราและ Container
+
+* `holiday-app` เป็นชื่อ Image ที่เราเรียกใช้
+
+* `--link` เป็นการเชื่อม Containner ระหว่างกัน ในที่นี้เราต้องการให้รู้จัก Containner ของ Mongo ด้วย
 
 ### คำสั่งการตรวจสอบสถานะ Container 
 เป็นการตรวจสอบสถานะ Container ที่กำลังทำงานอยู่ 
@@ -81,13 +93,16 @@
 
 โดยใช้ `docker ps -a`
 
-### 5
+### คำสั่งดู Log ของ Image 
+เมื่อต้องการดู Log การทำงาน Image จะใช้คำสั่ง `docker logs -f <container name>`
 
+ตัวอย่าง
 `docker logs -f holiday-app`
 
-### 6
+### คำสั่งที่เรียกใช้ Command ใน Image
+เมื่อต้องการจะใช้ command ใน Image นั้นๆ เราจะใช้คำสั่ง `docker exec -it <container name> bash`
 
-`docker exec -it holiday-app bash`
+ตัวอย่าง `docker exec -it holiday-app bash`
 
 ### คำสั่งการหยุด Container
 เมื่อต้องการให้ Container หยุดทำงานจะต้องใช้คำสั่ง `docker stop` ตามด้วย `<Container ID>` หรือ `<Name>` ที่ใช้อ้างอิง Container
