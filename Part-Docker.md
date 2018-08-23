@@ -1,8 +1,7 @@
+`FROM golang:1.10.3`
 
-FROM golang:1.10.3
-
-# set directory to work
-WORKDIR /go
+### set directory to work
+`WORKDIR /go`
 
 # copy source code 
 COPY . /go
