@@ -52,22 +52,47 @@
 `CMD ./bin/holiday`
 
 # คำสั่งการใช้ Docker
-docker build -t holiday:1.0.0 .
+### 
+`docker build -t holiday:1.0.0 .`
 
-docker images
+### 2
+`docker images`
 
-docker run -d --name holiday -p 3000:3000 holiday-app
+### คำสั่งการสร้าง Containner
+โดยมีการตั้งชื่อ Containner ว่า `--name holiday` 
 
-docker run -d -p 3000:3000 --link pedantic_spence:mongo -e MONGO_URL="mongodb://mongo:27017"  holiday-app
+`-p` เป็นการ map port ระหว่างเครื่องของเราและ Container
 
-docker ps
+`holiday-app` เป็นชื่อ Image ที่เราเรียกใช้
+`--link` เป็นการเชื่อม Containner ระหว่างกัน ในที่นี้เราต้องการให้รู้จัก Containner ของ Mongo ด้วย
 
-docker ps -a
+ตัวอย่าง
 
-docker logs -f holiday-app
+`docker run -d --name holiday -p 3000:3000 holiday-app`
 
-docker exec -it holiday-app bash
+`docker run -d -p 3000:3000 --link pedantic_spence:mongo -e MONGO_URL="mongodb://mongo:27017"  holiday-app`
 
-docker stop holiday-app
+### คำสั่งการตรวจสอบสถานะ Container 
+เป็นการตรวจสอบสถานะ Container ที่กำลังทำงานอยู่
 
-docker rm holiday-app
+`docker ps`
+
+หรือถ้าหากต้องการดูรายการ Container ทั้งหมด ไม่ว่าจะเป็น Container ที่กำลังทำงานอยู่และหยุดทำงานไปแล้ว โดยเพิ่ม `-a` เข้าไป
+
+`docker ps -a`
+
+### 5
+
+`docker logs -f holiday-app`
+
+### 6
+
+`docker exec -it holiday-app bash`
+
+### 7
+
+`docker stop holiday-app`
+
+### 8
+
+`docker rm holiday-app`
