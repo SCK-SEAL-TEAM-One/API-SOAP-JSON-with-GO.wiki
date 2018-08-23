@@ -1,4 +1,4 @@
-# คำสั่งการกำหนด Docker File
+# คำสั่งการเขียน Docker File
 ### การสร้าง Base Image Docker file
 `FROM <image>:<tag>`
 
