@@ -1,27 +1,54 @@
+### การสร้าง Base Image Docker file
+`FROM <image>:<tag>`
 
+ตัวอย่าง
 `FROM golang:1.10.3`
 
-### Set directory to work
+### การกำหนด Working Directory ใน Image
+เอาไว้สำหรับ RUN, CMD และ COPY ใน Docker file
 
+`WORKDIR /<directory>`
+
+ตัวอย่าง
 `WORKDIR /go`
 
-### Copy source code 
+### การคัดลอก File Project ของเราทั้งหมด ไปใส่ใน Docker Image ที่เราสร้างไว้
+`COPY . /<directory`  "_." หมายถึง เอาทั้งหมด_
+
+ตัวอย่าง
 `COPY . /go`
 
-### Install dependency
-`RUN go get -v -d github.com/gin-gonic/gin gopkg.in/mgo.v2`
+### คำสั่งการ Run ใน Command
+`RUN <command>`
 
-### Go test 
-`RUN go test holiday/...`
+ตัวอย่าง
 
-RUN go build -o ./bin/holiday holiday/main
+* `RUN go get -v -d github.com/gin-gonic/gin gopkg.in/mgo.v2`
 
-ENV ENV development
-ENV PORT 3000
-ENV MONGO_URL mongodb://mongo:27017
+* `RUN go test holiday/...`
 
-EXPOSE 3000
-CMD ./bin/holiday
+* `RUN go build -o ./bin/holiday holiday/main`
+
+### คำสั่งการกำหนด Environment Variable ใน Docker File
+`ENV <key> <value>`
+
+ตัวอย่าง
+
+* `ENV ENV development`
+* `ENV PORT 3000`
+* `ENV MONGO_URL mongodb://mongo:27017`
+
+### คำสั่งการ Port ใน Container ตอน RUN Image 
+`EXPOSE <port>`
+
+ตัวอย่าง
+`EXPOSE 3000`
+
+### การกำหนด Default Command ซึ่งมีได้แค่อันเดียว
+`CMD <command>`
+
+ตัวอย่าง
+`CMD ./bin/holiday`
 
 # คำสั่ง docker
 docker build -t holiday:1.0.0 .
